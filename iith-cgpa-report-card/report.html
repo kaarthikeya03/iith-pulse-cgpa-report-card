@@ -24,9 +24,13 @@
 
     <section class="cards" id="cards">
       <div class="card big"><div class="k">CGPA</div><div class="v" id="cgpa">—</div><div class="s" id="cgpaExact"></div></div>
-      <div class="card"><div class="k">Credits counted</div><div class="v" id="credCounted">—</div><div class="s">in CGPA</div></div>
-      <div class="card"><div class="k">Credits earned</div><div class="v" id="credEarned">—</div><div class="s">passed courses</div></div>
-      <div class="card"><div class="k">Courses</div><div class="v" id="nCourses">—</div><div class="s" id="nSems"></div></div>
+      <div class="card"><div class="k">CGPA credits</div><div class="v" id="credCounted">—</div><div class="s">counted</div></div>
+      <div class="card"><div class="k">Credits completed</div><div class="v" id="credEarned">—</div><div class="s">passed courses</div></div>
+      <div class="card courses-card"><div class="k">Courses</div>
+        <div class="crow"><b id="nDone">—</b><span id="doneSems">completed</span></div>
+        <div class="crow"><b id="nOlder">—</b><span>ungraded in previous semesters</span></div>
+      </div>
+      <div class="card sem-card"><div class="k">Registered this semester</div><div class="v" id="nPending">—</div><div class="s" id="pendingCr">ungraded courses</div><div class="s" id="pendingIncl"></div></div>
     </section>
 
     <section>
@@ -40,33 +44,34 @@
     <section>
       <div class="h2row">
         <h2>Courses</h2>
-        <span class="hint no-print">Untick a course to leave it out, or change a grade to see "what if".</span>
+        <span class="hint no-print">Pick a grade for a registered course to include it in your CGPA. Untick a course to leave it out.</span>
       </div>
+
+      <div class="projbar no-print" id="projBar">
+        <span>Fill all ungraded courses with</span>
+        <select id="fillGrade"></select>
+        <button id="btnFill">Apply</button>
+        <button id="btnClearProj">Clear grades I picked</button>
+      </div>
+
       <div id="courseGroups"></div>
     </section>
 
     <section class="toolbar no-print">
       <button id="btnPrint" class="primary">Print / save as PDF</button>
       <button id="btnCsv">Download CSV</button>
-      <button id="btnReset">Undo my edits</button>
+      <button id="btnReset">Undo all my changes</button>
     </section>
-
-    <details class="no-print panel" id="pastePanel">
-      <summary>Grades not picked up? Paste them instead</summary>
-      <p>On the grades page, select the whole grades table (including the header row with "Grade" and "Credits"), copy it, and paste it here.</p>
-      <textarea id="pasteBox" rows="8" placeholder="Paste the copied grades table here"></textarea>
-      <button id="btnPaste" class="primary">Use pasted grades</button>
-    </details>
 
     <details class="no-print panel">
       <summary>Grade points used</summary>
-      <p>IITH letter-grade points. Grades not listed here (S, U, AU, I, W…) are shown but don't count toward CGPA. Edit if your scale differs.</p>
+      <p>IITH letter-grade points. Grades not listed here (S, U, AU, W…) are shown but don't count toward CGPA. Edit if your scale differs.</p>
       <div id="scaleEditor" class="scale"></div>
       <button id="btnScaleReset">Restore IITH defaults</button>
     </details>
 
     <footer class="foot">
-      CGPA = Σ(credits × grade point) ÷ Σ(credits), over counted courses. This is a personal calculation, not an official transcript.
+      CGPA = Σ(credits × grade point) ÷ Σ(credits), over counted courses. It includes grades you picked for registered courses that aren't graded yet (marked * on the printout). This is a personal calculation, not an official transcript.
     </footer>
   </main>
   <script src="parse.js"></script>
