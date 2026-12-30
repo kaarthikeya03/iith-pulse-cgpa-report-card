@@ -5,7 +5,7 @@ Unofficial Chrome extension for IIT Hyderabad students. Reads your grades from t
 Everything stays in your browser. Nothing is sent anywhere.
 
 ## Install (one time)
-1. Clone this repository.
+1. Clone this repository (or) Download zip file.
 2. Open `chrome://extensions` in Chrome (works in Edge/Brave too).
 3. Turn on **Developer mode** (top right).
 4. Click **Load unpacked** and choose the `iith-cgpa-report-card` folder.
