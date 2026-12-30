@@ -116,3 +116,83 @@ button.primary:hover { filter: brightness(.95); }
   .who input::placeholder { color: transparent; }
   @page { margin: 14mm; }
 }
+
+/* ---- projections ---- */
+.cards { grid-template-columns: 1.25fr 1.25fr 1fr 1fr; }
+.card.proj .v { color: #9aa1a9; }
+.card.proj.on { background: #e8f1fb; }
+.card.proj.on .v { color: #1d5fa8; font-size: 40px; line-height: 1.1; }
+.card.big .v, .card.proj.on .v { font-size: 40px; }
+.projbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--soft); border-radius: 8px; padding: 8px 10px; margin-bottom: 14px; font-size: 13px; }
+.projbar .sp { flex: 1; }
+.projbar select { font: inherit; padding: 5px 6px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.projbar button { padding: 5px 10px; }
+.tag { display: inline-block; font-size: 10.5px; font-weight: 600; letter-spacing: .02em; padding: 1px 6px; border-radius: 10px; background: #e8f1fb; color: #1d5fa8; vertical-align: 1px; }
+.tag.ghost { background: #eef0f3; color: var(--muted); }
+tr.pending.off td { color: var(--ink); }
+tr.pending.off .code { color: var(--ink); }
+tr.pending:not(.projected) select.gr { border-color: #9fc0e6; background: #f4f8fd; }
+tr.projected td { background: #f7fafe; }
+tr.projected .num:last-child { color: #1d5fa8; }
+.course-table input.mcode, .course-table input.mname { font: inherit; border: 1px solid var(--line); border-radius: 4px; padding: 2px 5px; width: 100%; }
+.course-table input.mname { width: calc(100% - 64px); }
+button.link { border: 0; background: none; padding: 2px 4px; color: #1d5fa8; cursor: pointer; font-size: 12.5px; }
+button.link:hover { text-decoration: underline; }
+button.link.rm { color: var(--bad); font-size: 11.5px; }
+.group .addc { margin-top: 4px; }
+.sem-table tr.projected td { color: #1d5fa8; }
+@media (max-width: 720px) { .cards { grid-template-columns: 1fr 1fr; } }
+@media print {
+  tr.pending.off { display: table-row; }
+  tr.drop { display: none; }
+  .course-table input.mcode, .course-table input.mname { border: 0; padding: 0; }
+  .link { display: none; }
+}
+.course-table select.gr { width: 100%; max-width: 72px; }
+@media print { .course-table input::placeholder { color: transparent; } }
+.cards { grid-template-columns: 1.3fr 1fr 1fr 1fr 1.15fr; gap: 10px; }
+.card { padding: 14px 14px; }
+@media (max-width: 720px) { .cards { grid-template-columns: 1fr 1fr; } }
+.tag.warn { background: #fff1dc; color: #9a5b00; }
+tr.gradednc td { color: var(--muted); }
+.card .s .warn { color: #9a5b00; }
+.cards { grid-template-columns: 1.15fr .85fr .85fr 1.1fr 1.25fr; }
+@media (max-width: 720px) { .cards { grid-template-columns: 1fr 1fr; } }
+/* one combined "Courses" box */
+.cards { grid-template-columns: 1fr .72fr .72fr 2.1fr; }
+@media (max-width: 720px) { .cards { grid-template-columns: 1fr 1fr; } .courses-card { grid-column: 1 / -1; } }
+.courses-card .crow { display: flex; align-items: baseline; gap: 8px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+.courses-card .crow b { font-size: 18px; color: var(--ink); min-width: 22px; text-align: right; font-variant-numeric: tabular-nums; }
+.courses-card .crow.warn b { color: #9a5b00; }
+.courses-card .k { margin-bottom: 2px; }
+/* credits completed / total */
+.cards { grid-template-columns: .9fr .7fr 1.05fr 2.15fr; }
+/* "Registered this semester" in its own box */
+.cards { grid-template-columns: .95fr .7fr 1fr 1.45fr .95fr; gap: 10px; }
+.sem-card { background: #eef4fb; }
+.sem-card .v { color: #1d5fa8; }
+@media (max-width: 720px) { .cards { grid-template-columns: 1fr 1fr; } .courses-card { grid-column: 1 / -1; } }
+/* two rows: CGPA · credits · completed  /  Courses · Registered this semester */
+.cards { grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.cards > .card { grid-column: span 2; }
+.cards > .courses-card, .cards > .sem-card { grid-column: span 3; }
+.sem-card .v { font-size: 26px; }
+@media (max-width: 720px) {
+  .cards { grid-template-columns: 1fr 1fr; }
+  .cards > .card { grid-column: span 1; }
+  .cards > .courses-card, .cards > .sem-card { grid-column: 1 / -1; }
+}
+
+/* box headings: a bit larger and bold */
+.card .k { font-size: 13.5px; font-weight: 700; color: #3a424b; letter-spacing: .005em; }
+
+/* PDF / print: never use the narrow-screen stacking */
+@media print {
+  .masthead { flex-direction: row !important; align-items: flex-end !important; }
+  .cards { grid-template-columns: repeat(6, 1fr) !important; gap: 8px !important; margin-bottom: 18px; }
+  .cards > .card { grid-column: span 2 !important; padding: 10px 12px; }
+  .cards > .courses-card, .cards > .sem-card { grid-column: span 3 !important; }
+  .card.big .v { font-size: 32px; }
+  .card .v { font-size: 22px; }
+  .card { break-inside: avoid; }
+}
