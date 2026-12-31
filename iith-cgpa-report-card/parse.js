@@ -17,8 +17,10 @@ var CGPAParse = (function () {
     };
     const grade = pick((t) => /grade/.test(t) && !/point|gp\b|remark/.test(t));
     const credits = pick((t) => /credit|^cr\.?$|^crs?\.?$/.test(t) && !/earned\s*grade/.test(t));
-    if (grade < 0 || credits < 0) return null;
+    if (credits < 0) return null;
     const code = pick((t) => /code|course\s*(no|id|number|#)|sub(ject)?\s*(code|no)/.test(t));
+    // No grade column is fine for a registered/enrolled-courses table, as long as there's a course code.
+    if (grade < 0 && code < 0) return null;
     const type = pick((t) => /type|category|catg|elective|classification/.test(t));
     const sem = pick((t) => /^sem|semester|session|term|period|academic\s*year|^year/.test(t));
     let name = pick((t) => /name|title|description/.test(t));
@@ -26,9 +28,16 @@ var CGPAParse = (function () {
     return { grade, credits, code, name, sem, type, width: h.length };
   }
 
+  // Placeholders meaning "no grade yet" become "".
+  const PENDING_RX = /^(-+|—|NA|N\/A|NIL|NG|TBA|TBD|AWAITED|PENDING|NOTGRADED|NOTYETGRADED|YETTOBEGRADED|GRADEPENDING|NOTAVAILABLE|REGISTERED|ENROLLED|INPROGRESS|ONGOING|RUNNING|IP)$/;
   function normGrade(g) {
-    return norm(g).toUpperCase().replace(/\s+/g, "");
+    const v = norm(g).toUpperCase().replace(/\s+/g, "");
+    return PENDING_RX.test(v) ? "" : v;
   }
+
+  // Grades that mean "enrolled, result not out yet".
+  const PENDING = ["", "-", "--", "NA", "N/A", "IP", "I", "PENDING", "NOTGRADED", "NG", "TBA", "TBD", "REGISTERED", "ENROLLED", "AWAITED", "RESULTAWAITED", "*"];
+  function isPending(g) { return PENDING.includes(normGrade(g)); }
 
   // rows: array of string arrays (one per table row). Returns parsed course objects.
   function parseGrid(rows, defaultSem) {
@@ -67,7 +76,7 @@ var CGPAParse = (function () {
         code,
         name,
         credits,
-        grade: normGrade(cell(map.grade)),
+        grade: map.grade >= 0 ? normGrade(cell(map.grade)) : "",
         type: cell(map.type),
         sem: cell(map.sem) || currentSem || "",
       });
@@ -82,5 +91,5 @@ var CGPAParse = (function () {
     return parseGrid(rows, "");
   }
 
-  return { norm, SEM_RX, mapHeader, parseGrid, parseText, normGrade };
+  return { norm, SEM_RX, mapHeader, parseGrid, parseText, normGrade, isPending };
 })();
